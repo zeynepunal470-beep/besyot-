@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beden Eğitimi ve Spor Öğretmenliği | Yeni Yıl Özel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pine-dark: #0b291a;
+            --pine-medium: #14452f;
+            --pine-light: #1d6343;
+            --xmas-red: #c92a2a;
+            --xmas-red-hover: #a61e1e;
+            --gold: #f59f00;
+            --gold-light: #fcc419;
+            --snow-white: #f8f9fa;
+            --ice-blue: #e7f5ff;
+            --text-dark: #212529;
+            --text-muted: #ced4da;
+            --card-bg: rgba(20, 69, 47, 0.75);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--pine-dark);
+            color: var(--snow-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .brand {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Kar Yağışı Canvas */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(11, 41, 26, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(245, 159, 0, 0.25);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--snow-white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .brand span {
+            color: var(--gold);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--snow-white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        .snow-toggle {
+            background: rgba(245, 159, 0, 0.15);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .snow-toggle:hover {
+            background: var(--gold);
+            color: var(--pine-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 7rem 5% 4rem;
+            background: radial-gradient(circle at top center, #1d6343 0%, #0b291a 75%);
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            z-index: 2;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--xmas-red);
+            color: var(--snow-white);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(201, 42, 42, 0.4);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 680px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Geri Sayım Sayacı */
+        .countdown-wrapper {
+            background: rgba(11, 41, 26, 0.6);
+            border: 1px solid rgba(245, 159, 0, 0.35);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2.5rem;
+            display: inline-block;
+        }
+
+        .countdown-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .countdown {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+        }
+
+        .time-box {
+            background: var(--pine-medium);
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            min-width: 75px;
+            border-bottom: 3px solid var(--xmas-red);
+        }
+
+        .time-box span {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--snow-white);
+        }
+
+        .time-box small {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--xmas-red);
+            color: var(--snow-white);
+            box-shadow: 0 4px 15px rgba(201, 42, 42, 0.35);
+        }
+
+        .btn-primary:hover {
+            background: var(--xmas-red-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gold);
+            color: var(--pine-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Genel Bölüm Stilleri */
+        section {
+            padding: 5rem 8%;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.8rem;
+            color: var(--snow-white);
+        }
+
+        .section-header h2 span {
+            color: var(--gold);
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+        }
+
+        /* Grid Yapıları */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: transform 0.3s, border-color 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold);
+        }
+
+        .card-icon {
+            font-size: 2.4rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--gold-light);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Kış Etkinlikleri */
+        .events-section {
+            background: rgba(20, 69, 47, 0.35);
+            border-top: 1px solid rgba(245, 159, 0, 0.15);
+            border-bottom: 1px solid rgba(245, 159, 0, 0.15);
+        }
+
+        .event-date {
+            display: inline-block;
+            background: var(--xmas-red);
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.3rem 0.8rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+
+        /* İnteraktif Araçlar */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .tool-box {
+            background: var(--pine-medium);
+            border: 1px solid rgba(245, 159, 0, 0.3);
+            border-radius: 16px;
+            padding: 2.2rem;
+        }
+
+        .tool-box h3 {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        .tool-box > p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: var(--pine-dark);
+            color: var(--snow-white);
+            font-family: 'Open Sans', sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .result-box {
+            margin-top: 1.5rem;
+            padding: 1.2rem;
+            background: rgba(11, 41, 26, 0.85);
+            border-left: 4px solid var(--gold);
+            border-radius: 8px;
+            display: none;
+        }
+
+        .result-box h4 {
+            color: var(--gold-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .result-box ul {
+            padding-left: 1.2rem;
+            color: var(--snow-white);
+            font-size: 0.92rem;
+        }
+
+        .result-box li {
+            margin-bottom: 0.35rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #06180f;
+            text-align: center;
+            padding: 2.5rem 5%;
+            border-top: 1px solid rgba(245, 159, 0, 0.2);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer span {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            .countdown {
+                gap: 0.6rem;
+            }
+            .time-box {
+                min-width: 62px;
+                padding: 0.6rem 0.7rem;
+            }
+            .time-box span {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="snow-canvas"></canvas>
+
+    <header>
+        <a href="#" class="brand">🎄 BESYO <span>2027</span></a>
+        <nav>
+            <ul>
+                <li><a href="#hakkinda">Bölüm Hakkında</a></li>
+                <li><a href="#dersler">Dersler</a></li>
+                <li><a href="#etkinlikler">Kış Etkinlikleri</a></li>
+                <li><a href="#araclar">Sporcu Araçları</a></li>
+            </ul>
+        </nav>
+        <button class="snow-toggle" id="toggle-snow">❄️ Kar: Açık</button>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge">✨ Yeni Yıl Özel Akademik & Spor Portalı</div>
+            <h1>Beden Eğitimi ve <span>Spor Öğretmenliği</span></h1>
+            <p>Yeni yılda yeni hedeflerle geleceğin sağlıklı nesillerini yetiştiriyoruz. Hareket bilimi, pedagoji ve kış sporları ruhu tek çatı altında!</p>
+            
+            <div class="countdown-wrapper">
+                <div class="countdown-title">🎆 Yeni Yıla Kalan Süre</div>
+                <div class="countdown" id="countdown">
+                    <div class="time-box"><span id="days">00</span><small>Gün</small></div>
+                    <div class="time-box"><span id="hours">00</span><small>Saat</small></div>
+                    <div class="time-box"><span id="minutes">00</span><small>Dakika</small></div>
+                    <div class="time-box"><span id="seconds">00</span><small>Saniye</small></div>
+                </div>
+            </div>
+
+            <div class="hero-buttons">
+                <a href="#araclar" class="btn btn-primary">Yeni Yıl Programını Oluştur</a>
+                <a href="#dersler" class="btn btn-secondary">Müfredatı İncele</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="hakkinda">
+        <div class="section-header">
+            <h2>Bölümün <span>Vizyonu & Amacı</span></h2>
+            <p>Spor kültürünü tabana yayan, bilimsel temelli ve pedagojik donanımı yüksek eğitimciler yetiştiriyoruz.</p>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-icon">🎓</div>
+                <h3>Pedagojik Yetkinlik</h3>
+                <p>Çocuk ve gençlerin gelişim dönemlerine uygun beden eğitimi dersleri planlama, uygulama ve değerlendirme becerisi.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🏃‍♂️</div>
+                <h3>Hareket ve Antrenman</h3>
+                <p>Temel motorik özelliklerin geliştirilmesi, yetenek seçimi ve okul sporları takımlarının bilimsel yöntemlerle çalıştırılması.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">❤️</div>
+                <h3>Sağlıklı Yaşam Kültürü</h3>
+                <p>Toplumda fiziksel aktivite farkındalığını artırma, obezite ile mücadele ve ömür boyu spor alışkanlığı kazandırma.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="dersler">
+        <div class="section-header">
+            <h2>Temel <span>Akademik Dersler</span></h2>
+            <p>4 yıllık lisans eğitimi boyunca teorik bilim ile saha uygulamalarını birleştiren temel ders alanları.</p>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-icon">🦴</div>
+                <h3>İnsan Anatomisi & Kinesiyoloji</h3>
+                <p>Kas, iskelet ve eklem sistemlerinin yapısı ile sportif hareketlerin biyomekanik analizi.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">⚡</div>
+                <h3>Egzersiz Fizyolojisi</h3>
+                <p>Fiziksel aktivite sırasında kardiyovasküler, solunum ve enerji sistemlerinin verdiği akut ve kronik yanıtlar.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📋</div>
+                <h3>Beden Eğitimi Öğretim Yöntemleri</h3>
+                <p>Okul öncesi, ilköğretim ve ortaöğretim düzeyinde etkili sınıf yönetimi ve oyun temelli öğretim stratejileri.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🧠</div>
+                <h3>Spor Psikolojisi</h3>
+                <p>Motivasyon, kaygı kontrolü, takım uyumu ve öğrencilerin spora katılımını artıran psikolojik faktörler.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🏅</div>
+                <h3>Branş & Uygulama Dersleri</h3>
+                <p>Atletizm, jimnastik, yüzme, basketbol, voleybol, futbol ve eğitsel oyunlar saha uygulamaları.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🩺</div>
+                <h3>İlk Yardım ve Spor Yaralanmaları</h3>
+                <p>Okul ve saha ortamında oluşabilecek sakatlıklardan korunma yöntemleri ve acil müdahale protokolleri.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="etkinlikler" class="events-section">
+        <div class="section-header">
+            <h2>❄️ Yılbaşı & <span>Kış Dönemi Etkinlikleri</span></h2>
+            <p>Aralık ve Ocak ayları boyunca kampüste düzenlenen geleneksel kış sporları organizasyonları.</p>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <span class="event-date">24 Aralık</span>
+                <h3>🎅 Geleneksel Yeni Yıl Koşusu</h3>
+                <p>Öğrenciler ve akademisyenlerin katılımıyla kampüs parkurunda gerçekleşen 5K eğlence ve dayanıklılık koşusu.</p>
+            </div>
+            <div class="card">
+                <span class="event-date">28 Aralık</span>
+                <h3>🏐 Kış Kupası Salon Turnuvası</h3>
+                <p>Sınıflar arası karma voleybol ve basketbol turnuvası ile yılın son haftasında yüksek rekabet ve takım ruhu.</p>
+            </div>
+            <div class="card">
+                <span class="event-date">10 Ocak</span>
+                <h3>⛷️ Kış Sporları & Doğa Kampı</h3>
+                <p>Kayak, snowboard temel eğitimi ve kar yürüyüşü uygulamalarını içeren kış doğa sporları kampı.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="araclar">
+        <div class="section-header">
+            <h2>İnteraktif <span>Yeni Yıl Sporcu Araçları</span></h2>
+            <p>Yeni yıl hedeflerinizi planlayın ve temel fizyolojik ihtiyaçlarınızı anında hesaplayın.</p>
+        </div>
+        <div class="tools-grid">
+            <!-- Araç 1: Yeni Yıl Hedef & Antrenman Oluşturucu -->
+            <div class="tool-box">
+                <h3>🎁 Yeni Yıl Hedef & Program Oluşturucu</h3>
+                <p>Hedefinizi ve seviyenizi seçin, yeni yıl için örnek haftalık planınızı oluşturun.</p>
+                <div class="form-group">
+                    <label for="goal-select">Yeni Yıl Spor Hedefiniz</label>
+                    <select id="goal-select">
+                        <option value="kondisyon">Genel Kondisyon & Dayanıklılık</option>
+                        <option value="kuvvet">Kuvvet & Kas Gelişimi</option>
+                        <option value="esneklik">Esneklik, Mobilite & Duruş</option>
+                        <option value="kilo">Sağlıklı Kilo Kontrolü & Yağ Yakımı</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="level-select">Mevcut Seviyeniz</label>
+                    <select id="level-select">
+                        <option value="baslangic">Başlangıç (Haftada 2-3 Gün)</option>
+                        <option value="orta">Orta Seviye (Haftada 4 Gün)</option>
+                        <option value="ileri">İleri / Sporcu (Haftada 5-6 Gün)</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" onclick="generatePlan()">Programımı Hazırla</button>
+                <div class="result-box" id="plan-result"></div>
+            </div>
+
+            <!-- Araç 2: Fizyolojik İhtiyaç Hesaplayıcı -->
+            <div class="tool-box">
+                <h3>📊 VKİ, Kalori & Su İhtiyacı Hesaplayıcı</h3>
+                <p>Temel antropometrik verilerinize göre günlük enerji ve hidrasyon gereksiniminizi görün.</p>
+                <div class="form-group">
+                    <label for="weight">Vücut Ağırlığı (kg)</label>
+                    <input type="number" id="weight" placeholder="Örn: 70" min="30" max="200">
+                </div>
+                <div class="form-group">
+                    <label for="height">Boy Uzunluğu (cm)</label>
+                    <input type="number" id="height" placeholder="Örn: 175" min="120" max="230">
+                </div>
+                <div class="form-group">
+                    <label for="activity">Haftalık Aktivite Düzeyi</label>
+                    <select id="activity">
+                        <option value="1.375">Hafif Aktif (Haftada 1-3 gün egzersiz)</option>
+                        <option value="1.55" selected>Orta Aktif (Haftada 3-5 gün egzersiz)</option>
+                        <option value="1.725">Çok Aktif (Haftada 6-7 gün yoğun antrenman)</option>
+                    </select>
+                </div>
+                <button class="btn btn-secondary" style="width: 100%;" onclick="calculateMetrics()">Değerleri Hesapla</button>
+                <div class="result-box" id="calc-result"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>🎄 <span>Beden Eğitimi ve Spor Öğretmenliği</span> — Sağlıklı, Dinamik ve Başarılı Bir Yeni Yıl Dileriz! ❄️</p>
+    </footer>
+
+    <script>
+        // 1. Geri Sayım Sayacı (Bir sonraki 1 Ocak 00:00'a göre dinamik hesaplanır)
+        function updateCountdown() {
+            const now = new Date();
+            const nextYear = now.getFullYear() + 1;
+            const targetDate = new Date(`January 1, ${nextYear} 00:00:00`).getTime();
+            const diff = targetDate - now.getTime();
+
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / 1000 / 60) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                document.getElementById('days').innerText = String(days).padStart(2, '0');
+                document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+                document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+            }
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // 2. Kar Yağışı Animasyonu
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let snowActive = true;
+        let snowflakes = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function createSnowflakes() {
+            snowflakes = [];
+            const count = Math.min(90, Math.floor(window.innerWidth / 15));
+            for (let i = 0; i < count; i++) {
+                snowflakes.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 3 + 1.2,
+                    speedY: Math.random() * 1.2 + 0.5,
+                    speedX: Math.random() * 0.6 - 0.3,
+                    opacity: Math.random() * 0.6 + 0.3
+                });
+            }
+        }
+        createSnowflakes();
+
+        function drawSnow() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            if (snowActive) {
+                snowflakes.forEach(flake => {
+                    ctx.beginPath();
+                    ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+                    ctx.fill();
+
+                    flake.y += flake.speedY;
+                    flake.x += flake.speedX;
+
+                    if (flake.y > canvas.height) {
+                        flake.y = -5;
+                        flake.x = Math.random() * canvas.width;
+                    }
+                    if (flake.x > canvas.width) flake.x = 0;
+                    if (flake.x < 0) flake.x = canvas.width;
+                });
+            }
+            requestAnimationFrame(drawSnow);
+        }
+        drawSnow();
+
+        const toggleBtn = document.getElementById('toggle-snow');
+        toggleBtn.addEventListener('click', () => {
+            snowActive = !snowActive;
+            toggleBtn.innerText = snowActive ? '❄️ Kar: Açık' : '❄️ Kar: Kapalı';
+        });
+
+        // 3. Yeni Yıl Program Oluşturucu
+        function generatePlan() {
+            const goal = document.getElementById('goal-select').value;
+            const level = document.getElementById('level-select').value;
+            const resultBox = document.getElementById('plan-result');
+
+            const plans = {
+                kondisyon: {
+                    title: "🏃‍♂️ Yeni Yıl Dayanıklılık Planı",
+                    items: [
+                        "Pazartesi: 30-45 dk düşük-orta tempo aerobik koşu + dinamik esneme",
+                        "Çarşamba: İnterval koşu (8x200m hızlı, 200m yürüyüş) + core egzersizleri",
+                        "Cuma: 40 dk bisiklet veya yüzme + mobilite çalışması",
+                        "Hafta Sonu: Açık havada tempolu doğa yürüyüşü"
+                    ],
+                    quote: "“Dayanıklılık, her adımda dünkü sınırını aşmaktır.”"
+                },
+                kuvvet: {
+                    title: "💪 Yeni Yıl Kuvvet & Fonksiyonel Gelişim Planı",
+                    items: [
+                        "Pazartesi: Alt ekstremite kuvvet (Squat, Lunge, Calf Raise) - 3x12",
+                        "Çarşamba: Üst ekstremite itiş/çekiş (Şınav, Barfiks/Row, Omuz Pres) - 3x10",
+                        "Cuma: Tüm vücut fonksiyonel devre antrenmanı + core stabilizasyon",
+                        "Not: Her antrenman öncesi 10 dk eklem mobilizasyonu uygulayın."
+                    ],
+                    quote: "“Güçlü bir beden, sağlıklı bir geleceğin temelidir.”"
+                },
+                esneklik: {
+                    title: "🧘‍♂️ Yeni Yıl Mobilite & Postür Planı",
+                    items: [
+                        "Pazartesi & Perşembe: 30 dk omurga mobilitesi ve statik germe rutini",
+                        "Salı & Cuma: Denge, koordinasyon ve core stabilizasyon çalışmaları",
+                        "Cumartesi: Tüm vücut myofascial gevşetme ve nefes egzersizleri"
+                    ],
+                    quote: "“Esneklik, hareket özgürlüğünün anahtarıdır.”"
+                },
+                kilo: {
+                    title: "🔥 Yeni Yıl Metabolik Aktivasyon Planı",
+                    items: [
+                        "Pazartesi: 35 dk tempolu yürüyüş/koşu + 15 dk vücut ağırlığı egzersizleri",
+                        "Çarşamba: 25 dk HIIT (Yüksek Yoğunluklu Aralıklı Antrenman)",
+                        "Cuma: Büyük kas gruplarına yönelik direnç antrenmanı",
+                        "Günlük Hedef: En az 8.000 - 10.000 adım ve dengeli beslenme."
+                    ],
+                    quote: "“Süreklilik, yoğunluktan daha büyük sonuçlar yaratır.”"
+                }
+            };
+
+            const selected = plans[goal];
+            const levelNote = level === 'baslangic' ? 'Başlangıç temposu (set araları 60-90 sn dinlenme)' :
+                              level === 'orta' ? 'Orta tempo (set araları 45-60 sn dinlenme)' :
+                              'Yüksek tempo (set araları 30-45 sn dinlenme)';
+
+            resultBox.innerHTML = `
+                <h4>${selected.title}</h4>
+                <p style="font-size:0.85rem; color:#fcc419; margin-bottom:0.6rem;">Seviye Ayarı: ${levelNote}</p>
+                <ul>${selected.items.map(i => `<li>${i}</li>`).join('')}</ul>
+                <p style="margin-top:0.8rem; font-style:italic; font-size:0.88rem; color:#e7f5ff;">${selected.quote}</p>
+            `;
+            resultBox.style.display = 'block';
+        }
+
+        // 4. Fizyolojik Hesaplayıcı
+        function calculateMetrics() {
+            const weight = parseFloat(document.getElementById('weight').value);
+            const heightCm = parseFloat(document.getElementById('height').value);
+            const activity = parseFloat(document.getElementById('activity').value);
+            const resultBox = document.getElementById('calc-result');
+
+            if (!weight || !heightCm || weight <= 0 || heightCm <= 0) {
+                resultBox.innerHTML = `<p style="color:#ff8787;">Lütfen geçerli bir kilo ve boy değeri giriniz.</p>`;
+                resultBox.style.display = 'block';
+                return;
+            }
+
+            const heightM = heightCm / 100;
+            const bmi = (weight / (heightM * heightM)).toFixed(1);
+            let bmiCategory = "";
+            if (bmi < 18.5) bmiCategory = "Zayıf";
+            else if (bmi < 25) bmiCategory = "Normal Aralık";
+            else if (bmi < 30) bmiCategory = "Fazla Kilolu";
+            else bmiCategory = "Obezite Sınıfı";
+
+            // Ortalama Bazal Metabolizma tahmini (kilo * 23 kcal) * aktivite katsayısı
+            const estimatedCalories = Math.round(weight * 23 * activity);
+            const waterLiters = (weight * 0.035).toFixed(1);
+
+            resultBox.innerHTML = `
+                <h4>📋 Kişisel Değerlendirme Sonucu</h4>
+                <ul>
+                    <li><strong>Vücut Kitle İndeksi (VKİ):</strong> ${bmi} kg/m² (${bmiCategory})</li>
+                    <li><strong>Tahmini Günlük Enerji İhtiyacı:</strong> ~${estimatedCalories} kcal</li>
+                    <li><strong>Önerilen Günlük Su Tüketimi:</strong> ${waterLiters} Litre (+ antrenman ter kaybı)</li>
+                </ul>
+            `;
+            resultBox.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
